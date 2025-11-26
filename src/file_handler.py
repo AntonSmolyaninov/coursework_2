@@ -174,15 +174,7 @@ class CSVFileHandler(AbstractFileHandler):
             writer.writerow(vacancy_dict)
 
     def get_vacancies(self, criteria: Optional[Dict[str, Any]] = None) -> List[Vacancy]:
-        """
-        Получить вакансии из CSV файла.
-
-        Args:
-            criteria: Критерии фильтрации
-
-        Returns:
-            List[Vacancy]: Список вакансий
-        """
+        """Получить вакансии из CSV файла"""
         if not os.path.exists(self.__filename):
             return []
 
@@ -190,22 +182,30 @@ class CSVFileHandler(AbstractFileHandler):
         with open(self.__filename, 'r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
             for row in reader:
-                # Преобразуем salary обратно в int
-                row['salary'] = int(row['salary']) if row['salary'].isdigit() else 0
-                vacancies.append(Vacancy.from_dict(row))
+                # Проверяем что все нужные поля есть
+                if not all(key in row for key in ['title', 'link', 'salary', 'requirement', 'employer']):
+                    continue
 
+                # Безопасно преобразуем salary
+                try:
+                    salary = int(row['salary']) if row['salary'] and row['salary'].isdigit() else 0
+                except (ValueError, KeyError):
+                    salary = 0
+
+                vacancy = Vacancy(
+                    title=row['title'],
+                    link=row['link'],
+                    salary=salary,
+                    requirement=row['requirement'],
+                    employer=row['employer']
+                )
+                vacancies.append(vacancy)
+
+        # Применяем фильтрацию если нужно
         if criteria:
-            filtered_vacancies = []
-            for vacancy in vacancies:
-                match = True
-                for key, value in criteria.items():
-                    if hasattr(vacancy, key):
-                        if getattr(vacancy, key) != value:
-                            match = False
-                            break
-                if match:
-                    filtered_vacancies.append(vacancy)
-            return filtered_vacancies
+            if 'min_salary' in criteria:
+                vacancies = [v for v in vacancies if v.salary >= criteria['min_salary']]
+            # Добавьте другие фильтры по необходимости
 
         return vacancies
 
