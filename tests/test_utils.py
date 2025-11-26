@@ -4,7 +4,7 @@ from src.utils import (
     filter_vacancies_by_salary,
     sort_vacancies_by_salary,
     get_top_vacancies,
-    print_vacancies
+    print_vacancies,
 )
 from src.vacancy import Vacancy
 
@@ -20,7 +20,7 @@ class TestUtils:
             Vacancy("Java Developer", "link2", 80000, "Опыт с Java и Spring", "Java Corp"),
             Vacancy("Python Senior", "link3", 150000, "Senior Python разработчик", "Big Tech"),
             Vacancy("Frontend Developer", "link4", 70000, "React и JavaScript", "Web Studio"),
-            Vacancy("Data Scientist", "link5", 0, "Машинное обучение Python", "AI Company")
+            Vacancy("Data Scientist", "link5", 0, "Машинное обучение Python", "AI Company"),
         ]
 
     def test_filter_vacancies_by_keywords_single_match(self, sample_vacancies):

@@ -23,7 +23,7 @@ class TestJSONFileHandler:
     @pytest.fixture
     def temp_json_file(self):
         """Временный JSON файл для тестов"""
-        fd, path = tempfile.mkstemp(suffix='.json')
+        fd, path = tempfile.mkstemp(suffix=".json")
         os.close(fd)
         yield path
         # Очистка после теста
@@ -43,7 +43,7 @@ class TestJSONFileHandler:
             link="https://example.com/vacancy/1",
             salary=120000,
             requirement="Python, ML",
-            employer="AI Company"
+            employer="AI Company",
         )
 
     def test_init_json(self, temp_json_file):
@@ -101,7 +101,7 @@ class TestCSVFileHandler:
     @pytest.fixture
     def temp_csv_file(self):
         """Временный CSV файл для тестов"""
-        fd, path = tempfile.mkstemp(suffix='.csv')
+        fd, path = tempfile.mkstemp(suffix=".csv")
         os.close(fd)
         yield path
         # Очистка после теста
@@ -121,7 +121,7 @@ class TestCSVFileHandler:
             link="https://example.com/vacancy/1",
             salary=120000,
             requirement="Python, ML",
-            employer="AI Company"
+            employer="AI Company",
         )
 
     def test_init_csv(self, temp_csv_file):
@@ -135,7 +135,7 @@ class TestCSVFileHandler:
         csv_handler.add_vacancy(sample_vacancy)
 
         # Читаем файл напрямую
-        with open(csv_handler._CSVFileHandler__filename, 'r', encoding='utf-8') as file:
+        with open(csv_handler._CSVFileHandler__filename, "r", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             rows = list(reader)
             assert len(rows) == 1  # Дубликат не должен добавиться

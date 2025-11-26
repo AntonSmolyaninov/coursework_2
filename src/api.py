@@ -87,7 +87,7 @@ class HeadHunterAPI(AbstractAPI):
             "text": keyword,
             "per_page": min(per_page, 100),  # API hh.ru ограничивает до 100
             "area": 113,  # Россия
-            "only_with_salary": False
+            "only_with_salary": False,
         }
 
         # Подключаемся к API

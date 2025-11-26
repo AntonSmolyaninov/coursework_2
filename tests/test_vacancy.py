@@ -13,7 +13,7 @@ class TestVacancy:
             "link": "https://hh.ru/vacancy/123",
             "salary": 100000,
             "requirement": "Знание Python, Django",
-            "employer": "Tech Company"
+            "employer": "Tech Company",
         }
 
     @pytest.fixture
@@ -33,13 +33,7 @@ class TestVacancy:
 
     def test_init_with_none_values(self):
         """Тест инициализации с None значениями"""
-        vacancy = Vacancy(
-            title=None,
-            link=None,
-            salary=None,
-            requirement=None,
-            employer=None
-        )
+        vacancy = Vacancy(title=None, link=None, salary=None, requirement=None, employer=None)
 
         assert vacancy.title == "Название не указано"
         assert vacancy.link == "#"
@@ -115,7 +109,7 @@ class TestVacancy:
             "link": "https://hh.ru/vacancy/123",
             "salary": 100000,
             "requirement": "Знание Python, Django",
-            "employer": "Tech Company"
+            "employer": "Tech Company",
         }
 
         assert result == expected
@@ -134,7 +128,7 @@ class TestVacancy:
             "alternate_url": "https://hh.ru/vacancy/456",
             "salary": {"from": 150000},
             "snippet": {"requirement": "5+ лет опыта"},
-            "employer": {"name": "Big Tech Corp"}
+            "employer": {"name": "Big Tech Corp"},
         }
 
         vacancy = Vacancy.from_hh_vacancy(hh_data)
@@ -181,7 +175,7 @@ class TestVacancy:
         vacancy = Vacancy("Test", "link", 0, "req", "emp")
 
         # Проверяем что __dict__ отсутствует (из-за __slots__)
-        assert not hasattr(vacancy, '__dict__')
+        assert not hasattr(vacancy, "__dict__")
 
         # Проверяем что нельзя добавить новый атрибут
         with pytest.raises(AttributeError):

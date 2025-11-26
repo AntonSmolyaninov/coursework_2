@@ -1,12 +1,7 @@
 from src.api import HeadHunterAPI
 from src.vacancy import Vacancy
 from src.file_handler import JSONFileHandler, CSVFileHandler
-from src.utils import (
-    filter_vacancies_by_keywords,
-    filter_vacancies_by_salary,
-    get_top_vacancies,
-    print_vacancies
-)
+from src.utils import filter_vacancies_by_keywords, filter_vacancies_by_salary, get_top_vacancies, print_vacancies
 
 
 def user_interaction() -> None:
@@ -67,7 +62,7 @@ def user_interaction() -> None:
                     print("Введите корректное число!")
 
             elif choice == "2":
-                keywords = input("Введите ключевые слова через запятую: ").split(',')
+                keywords = input("Введите ключевые слова через запятую: ").split(",")
                 keywords = [word.strip() for word in keywords if word.strip()]
                 filtered_vacancies = filter_vacancies_by_keywords(vacancies, keywords)
                 print_vacancies(filtered_vacancies)
@@ -80,9 +75,7 @@ def user_interaction() -> None:
                     max_sal = input("Максимальная зарплата (Enter для пропуска): ").strip()
                     max_salary = int(max_sal) if max_sal else None
 
-                    filtered_vacancies = filter_vacancies_by_salary(
-                        vacancies, min_salary, max_salary
-                    )
+                    filtered_vacancies = filter_vacancies_by_salary(vacancies, min_salary, max_salary)
                     print_vacancies(filtered_vacancies)
                 except ValueError:
                     print("Введите корректные числа!")

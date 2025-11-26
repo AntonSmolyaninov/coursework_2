@@ -12,12 +12,12 @@ class Vacancy:
     __slots__ = ("_title", "_link", "_salary", "_requirement", "_employer")
 
     def __init__(
-            self,
-            title: str,
-            link: str,
-            salary: Union[Dict[str, Any], int, None],
-            requirement: Optional[str] = None,
-            employer: Optional[str] = None
+        self,
+        title: str,
+        link: str,
+        salary: Union[Dict[str, Any], int, None],
+        requirement: Optional[str] = None,
+        employer: Optional[str] = None,
     ) -> None:
         """
         Инициализация вакансии.
@@ -81,25 +81,25 @@ class Vacancy:
         """Получить название работодателя."""
         return self._employer
 
-    def __lt__(self, other: 'Vacancy') -> bool:
+    def __lt__(self, other: "Vacancy") -> bool:
         """Сравнение 'меньше' по зарплате."""
         if not isinstance(other, Vacancy):
             return NotImplemented
         return self.salary < other.salary
 
-    def __le__(self, other: 'Vacancy') -> bool:
+    def __le__(self, other: "Vacancy") -> bool:
         """Сравнение 'меньше или равно' по зарплате."""
         if not isinstance(other, Vacancy):
             return NotImplemented
         return self.salary <= other.salary
 
-    def __gt__(self, other: 'Vacancy') -> bool:
+    def __gt__(self, other: "Vacancy") -> bool:
         """Сравнение 'больше' по зарплате."""
         if not isinstance(other, Vacancy):
             return NotImplemented
         return self.salary > other.salary
 
-    def __ge__(self, other: 'Vacancy') -> bool:
+    def __ge__(self, other: "Vacancy") -> bool:
         """Сравнение 'больше или равно' по зарплате."""
         if not isinstance(other, Vacancy):
             return NotImplemented
@@ -122,22 +122,22 @@ class Vacancy:
             "link": self._link,
             "salary": self._salary,
             "requirement": self._requirement,
-            "employer": self._employer
+            "employer": self._employer,
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> 'Vacancy':
+    def from_dict(cls, data: Dict[str, Any]) -> "Vacancy":
         """Создать вакансию из словаря."""
         return cls(
             title=data.get("title", ""),
             link=data.get("link", ""),
             salary=data.get("salary", 0),
             requirement=data.get("requirement"),
-            employer=data.get("employer")
+            employer=data.get("employer"),
         )
 
     @classmethod
-    def from_hh_vacancy(cls, hh_data: Dict[str, Any]) -> 'Vacancy':
+    def from_hh_vacancy(cls, hh_data: Dict[str, Any]) -> "Vacancy":
         """Создать вакансию из данных HeadHunter API."""
         snippet = hh_data.get("snippet", {})
         employer = hh_data.get("employer", {})
@@ -147,7 +147,7 @@ class Vacancy:
             link=hh_data.get("alternate_url", ""),
             salary=hh_data.get("salary"),
             requirement=snippet.get("requirement"),
-            employer=employer.get("name")
+            employer=employer.get("name"),
         )
 
     def __str__(self) -> str:

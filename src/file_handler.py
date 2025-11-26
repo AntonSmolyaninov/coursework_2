@@ -61,7 +61,7 @@ class JSONFileHandler(AbstractFileHandler):
             return []
 
         try:
-            with open(self.__filename, 'r', encoding='utf-8') as file:
+            with open(self.__filename, "r", encoding="utf-8") as file:
                 return json.load(file)
         except (json.JSONDecodeError, IOError):
             return []
@@ -73,7 +73,7 @@ class JSONFileHandler(AbstractFileHandler):
         Args:
             data: Список словарей с вакансиями
         """
-        with open(self.__filename, 'w', encoding='utf-8') as file:
+        with open(self.__filename, "w", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=2)
 
     def add_vacancy(self, vacancy: Vacancy) -> None:
@@ -167,7 +167,7 @@ class CSVFileHandler(AbstractFileHandler):
             if any(v.link == vacancy.link for v in existing_vacancies):
                 return
 
-        with open(self.__filename, 'a', newline='', encoding='utf-8') as file:
+        with open(self.__filename, "a", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=self.__fieldnames)
             if not file_exists:
                 writer.writeheader()
@@ -179,32 +179,32 @@ class CSVFileHandler(AbstractFileHandler):
             return []
 
         vacancies = []
-        with open(self.__filename, 'r', encoding='utf-8') as file:
+        with open(self.__filename, "r", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             for row in reader:
                 # Проверяем что все нужные поля есть
-                if not all(key in row for key in ['title', 'link', 'salary', 'requirement', 'employer']):
+                if not all(key in row for key in ["title", "link", "salary", "requirement", "employer"]):
                     continue
 
                 # Безопасно преобразуем salary
                 try:
-                    salary = int(row['salary']) if row['salary'] and row['salary'].isdigit() else 0
+                    salary = int(row["salary"]) if row["salary"] and row["salary"].isdigit() else 0
                 except (ValueError, KeyError):
                     salary = 0
 
                 vacancy = Vacancy(
-                    title=row['title'],
-                    link=row['link'],
+                    title=row["title"],
+                    link=row["link"],
                     salary=salary,
-                    requirement=row['requirement'],
-                    employer=row['employer']
+                    requirement=row["requirement"],
+                    employer=row["employer"],
                 )
                 vacancies.append(vacancy)
 
         # Применяем фильтрацию если нужно
         if criteria:
-            if 'min_salary' in criteria:
-                vacancies = [v for v in vacancies if v.salary >= criteria['min_salary']]
+            if "min_salary" in criteria:
+                vacancies = [v for v in vacancies if v.salary >= criteria["min_salary"]]
             # Добавьте другие фильтры по необходимости
 
         return vacancies
@@ -220,7 +220,7 @@ class CSVFileHandler(AbstractFileHandler):
         vacancies = [v for v in vacancies if v.link != vacancy.link]
 
         # Перезаписываем файл
-        with open(self.__filename, 'w', newline='', encoding='utf-8') as file:
+        with open(self.__filename, "w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=self.__fieldnames)
             writer.writeheader()
             for v in vacancies:

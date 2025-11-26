@@ -2,10 +2,7 @@ from typing import List
 from .vacancy import Vacancy
 
 
-def filter_vacancies_by_keywords(
-        vacancies: List[Vacancy],
-        keywords: List[str]
-) -> List[Vacancy]:
+def filter_vacancies_by_keywords(vacancies: List[Vacancy], keywords: List[str]) -> List[Vacancy]:
     """
     Фильтрация вакансий по ключевым словам в требованиях.
 
@@ -33,11 +30,7 @@ def filter_vacancies_by_keywords(
     return filtered_vacancies
 
 
-def filter_vacancies_by_salary(
-        vacancies: List[Vacancy],
-        min_salary: int = 0,
-        max_salary: int = None
-) -> List[Vacancy]:
+def filter_vacancies_by_salary(vacancies: List[Vacancy], min_salary: int = 0, max_salary: int = None) -> List[Vacancy]:
     """
     Фильтрация вакансий по диапазону зарплат.
 
@@ -59,10 +52,7 @@ def filter_vacancies_by_salary(
     return filtered_vacancies
 
 
-def sort_vacancies_by_salary(
-        vacancies: List[Vacancy],
-        reverse: bool = True
-) -> List[Vacancy]:
+def sort_vacancies_by_salary(vacancies: List[Vacancy], reverse: bool = True) -> List[Vacancy]:
     """
     Сортировка вакансий по зарплате.
 
